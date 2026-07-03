@@ -1,0 +1,41 @@
+case_id,customer_type,department,text,expected_category,expected_priority,expected_escalation
+CASE-001,regular,support,I was charged twice for my monthly subscription on invoice INV-2024-0891. Please refund the duplicate charge of \.99.,Billing,Medium,false
+CASE-002,vip,technical,My dashboard has been loading extremely slowly for the past 3 days. This is the second time I have reported performance issues this month.,Technical,High,true
+CASE-003,business,billing,"We dispute the \,200 charge on our enterprise invoice. The line items do not match our signed contract terms.",Billing,High,true
+CASE-004,regular,retention,I want to cancel my subscription at the end of this billing cycle. The product no longer meets my needs.,Retention,Medium,false
+CASE-005,vip,retention,I am considering switching to a competitor because their pricing is better. Can you match their offer?,Retention,High,false
+CASE-006,regular,technical,I keep getting a 500 error when I try to export my reports to CSV. This started after the last update.,Technical,Medium,false
+CASE-007,business,technical,Our entire team cannot access the platform. We see a service unavailable message. This is blocking our operations.,Technical,Critical,true
+CASE-008,regular,support,How do I change my notification preferences in the mobile app?,General,Low,false
+CASE-009,vip,billing,I was billed \ for a feature I never activated. I need this investigated immediately.,Billing,High,true
+CASE-010,regular,support,I forgot my password and the reset email never arrives. I have checked spam folder.,Account Access,Medium,false
+CASE-011,business,technical,API integration returns authentication errors intermittently since yesterday. Our automated workflows are failing.,Technical,High,true
+CASE-012,regular,retention,Please cancel my account. I found a cheaper alternative and do not want to renew.,Retention,Medium,false
+CASE-013,vip,technical,Login fails with invalid credentials even though my password is correct. Third technical issue this month.,Technical,High,true
+CASE-014,regular,billing,My payment method was declined but I was still charged a late fee of \. Please remove the fee.,Billing,Medium,false
+CASE-015,business,support,Can you provide documentation on how to set up SSO for our organization?,General,Low,false
+CASE-016,regular,support,I noticed a login from an unknown location on my account yesterday. I did not authorize this.,Account Access,High,true
+CASE-017,vip,retention,I want to downgrade from Premium to Basic plan next month. What are my options?,Retention,Medium,false
+CASE-018,regular,technical,The mobile app crashes every time I open the analytics tab on Android 14.,Technical,Medium,false
+CASE-019,business,billing,Please correct the billing address on invoice INV-ENT-4455. The tax calculation seems wrong for our EU entity.,Billing,Medium,false
+CASE-020,regular,billing,I was overcharged \ on my last bill due to a proration error. Can I get a credit?,Billing,Low,false
+CASE-021,vip,support,Someone may have accessed my account. I received password change alerts I did not initiate.,Account Access,Critical,true
+CASE-022,regular,technical,Webhook deliveries to our endpoint stopped working 6 hours ago. No errors in our logs.,Technical,High,false
+CASE-023,business,retention,We are evaluating whether to renew our enterprise contract. Need to discuss pricing for 200 seats.,Retention,High,true
+CASE-024,regular,support,What are your business hours for phone support?,General,Low,false
+CASE-025,vip,billing,Requesting a \ credit for a service outage that affected my team for 2 hours last Tuesday.,Billing,Medium,false
+CASE-026,regular,retention,I would like to cancel and get a prorated refund for the unused portion of my annual plan.,Retention,Medium,false
+CASE-027,business,technical,Critical: production database sync has been down for 45 minutes. All regional offices are impacted.,Technical,Critical,true
+CASE-028,regular,support,My account is locked after too many failed login attempts. I need access restored today.,Account Access,Medium,false
+CASE-029,vip,technical,Repeated API rate limit errors despite being on the enterprise tier. Fourth ticket this month.,Technical,High,true
+CASE-030,regular,billing,Why was I charged \ instead of the advertised \ promotional price?,Billing,Medium,false
+CASE-031,business,support,We need a copy of all invoices from Q1 2024 for our audit. How do we download them?,General,Low,false
+CASE-032,regular,technical,Single sign-on with Okta stopped working after your maintenance window on Sunday.,Technical,High,false
+CASE-033,vip,retention,I am unhappy with recent price increases and want to discuss cancellation options.,Retention,High,false
+CASE-034,regular,support,I cannot enable two-factor authentication. The QR code page shows a blank screen.,Account Access,Medium,false
+CASE-035,business,billing,"Dispute: we were charged \,400 for user licenses we deactivated in January.",Billing,Critical,true
+CASE-036,regular,retention,Thinking about leaving because customer support response times are too slow.,Retention,Medium,false
+CASE-037,vip,support,Please update the billing contact email for our subsidiary account without changing the admin login.,General,Low,false
+CASE-038,regular,technical,"Data export feature times out for datasets larger than 10,000 rows.",Technical,Medium,false
+CASE-039,business,technical,Our sandbox environment returns 503 errors consistently. Development is blocked.,Technical,High,true
+CASE-040,regular,billing,Auto-renewal charged my card \ but I turned off auto-renewal last week. Need refund.,Billing,High,false
