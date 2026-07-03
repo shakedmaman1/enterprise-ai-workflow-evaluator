@@ -94,12 +94,13 @@ enterprise-ai-workflow-evaluator/
 │   └── config.py              # Environment configuration
 ├── tests/                     # 24 pytest tests
 └── outputs/
-    ├── workflow_evaluator.db  # generated locally, ignored by git
-    ├── evaluation_report.csv  # generated locally, ignored by git
-    └── evaluation_summary.md  # generated locally, ignored by git
+    ├── .gitkeep
+    ├── evaluation_report.csv  # sample report included; regenerated when running the workflow
+    ├── evaluation_summary.md  # sample summary included; regenerated when running the workflow
+    └── workflow_evaluator.db  # generated locally, ignored by git
 ```
 
-> **Note:** The SQLite database and report files in `outputs/` are created when you run the workflow. They are listed in `.gitignore` and are **not committed to GitHub**.
+> **Note:** The SQLite database is generated locally and ignored by git. Sample CSV and Markdown reports are included in the repository so reviewers can quickly see example output; they are regenerated when running the workflow.
 
 ---
 
@@ -160,12 +161,18 @@ python -m src.main --mode mock
 ### Run the Streamlit dashboard
 
 ```powershell
-python -m streamlit run app.py
+streamlit run app.py
 ```
 
 This opens a local browser dashboard where you can run the workflow, view metrics and result tables, and download reports — useful for live demos and interviews.
 
-> On Windows, if `pip` or `streamlit` are not on PATH, use `python -m pip` and `python -m streamlit` instead.
+**Windows / PATH fallback:**
+
+```powershell
+python -m streamlit run app.py
+```
+
+> Use the fallback if `streamlit` is not recognized on PATH. The same applies to `pip` — use `python -m pip` instead.
 
 ### Other useful commands
 
@@ -321,7 +328,7 @@ Expected: `24 passed`
    ```powershell
    python -m src.main --mode mock --limit 5
    ```
-   Or open the dashboard: `python -m streamlit run app.py`
+   Or open the dashboard: `streamlit run app.py`
 
 2. **Show the terminal summary or dashboard metrics** — cases processed, pass rate, report paths.
 
