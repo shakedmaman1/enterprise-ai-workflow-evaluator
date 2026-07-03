@@ -79,6 +79,7 @@ CSV + Markdown reports
 
 ```
 enterprise-ai-workflow-evaluator/
+├── app.py                     # Streamlit dashboard
 ├── data/
 │   ├── cases.csv              # 40 synthetic demo cases
 │   └── policies.md            # Business rules POL-001 – POL-010
@@ -93,10 +94,12 @@ enterprise-ai-workflow-evaluator/
 │   └── config.py              # Environment configuration
 ├── tests/                     # 24 pytest tests
 └── outputs/
-    ├── workflow_evaluator.db
-    ├── evaluation_report.csv
-    └── evaluation_summary.md
+    ├── workflow_evaluator.db  # generated locally, ignored by git
+    ├── evaluation_report.csv  # generated locally, ignored by git
+    └── evaluation_summary.md  # generated locally, ignored by git
 ```
+
+> **Note:** The SQLite database and report files in `outputs/` are created when you run the workflow. They are listed in `.gitignore` and are **not committed to GitHub**.
 
 ---
 
@@ -112,6 +115,7 @@ enterprise-ai-workflow-evaluator/
 - SQLite audit logging with parameterized queries
 - CSV and Markdown evaluation reports
 - CLI entry point (`python -m src.main`)
+- **Streamlit dashboard** (`app.py`) for running workflow demos and viewing results
 - pytest test suite (24 passing tests)
 
 ---
@@ -124,6 +128,7 @@ enterprise-ai-workflow-evaluator/
 | Pydantic v2 | Schema validation |
 | SQLite (`sqlite3`) | Audit logging |
 | pandas | Report generation |
+| Streamlit | Interactive dashboard |
 | pytest | Automated tests |
 | python-dotenv | Environment configuration |
 | OpenAI SDK | Optional real LLM integration |
@@ -140,17 +145,27 @@ cd enterprise-ai-workflow-evaluator
 
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 copy .env.example .env
 ```
 
 > Default `.env` uses `MOCK_MODE=true` — no API key needed for demos.
 
-### Run the full workflow (mock mode)
+### Run the full workflow (CLI, mock mode)
 
 ```powershell
 python -m src.main --mode mock
 ```
+
+### Run the Streamlit dashboard
+
+```powershell
+python -m streamlit run app.py
+```
+
+This opens a local browser dashboard where you can run the workflow, view metrics and result tables, and download reports — useful for live demos and interviews.
+
+> On Windows, if `pip` or `streamlit` are not on PATH, use `python -m pip` and `python -m streamlit` instead.
 
 ### Other useful commands
 
@@ -285,13 +300,13 @@ Expected: `24 passed`
 - How to build a **mock LLM mode** for safe, deterministic demos without an API key
 - How to **log AI decisions to SQLite** for auditability and downstream reporting
 - How to turn business rules into **evaluation logic** with scoring, pass/fail, and human review triggers
-- How to structure an enterprise AI workflow as **separate, testable modules** (schemas, client, evaluator, db, report, CLI)
+- How to structure an enterprise AI workflow as **separate, testable modules** (schemas, client, evaluator, db, report, CLI, dashboard)
 
 ---
 
 ## Future Improvements
 
-- Add a **Streamlit dashboard** for live case review
+- Improve the **Streamlit dashboard** with charts, filters, and case-level drill-down
 - Add **real LLM vs. mock comparison** for prompt tuning
 - Improve prompts based on failure analysis from evaluation reports
 - Add **RAG over policy documents** (`data/policies.md`) for richer context
@@ -302,12 +317,13 @@ Expected: `24 passed`
 
 ## Interview Demo (2 Minutes)
 
-1. **Run a quick workflow:**
+1. **Run a quick workflow (CLI or dashboard):**
    ```powershell
    python -m src.main --mode mock --limit 5
    ```
+   Or open the dashboard: `python -m streamlit run app.py`
 
-2. **Show the terminal summary** — cases processed, pass rate, report paths.
+2. **Show the terminal summary or dashboard metrics** — cases processed, pass rate, report paths.
 
 3. **Open `outputs/evaluation_summary.md`** — walk through pass rate, accuracy metrics, and failure reasons.
 
